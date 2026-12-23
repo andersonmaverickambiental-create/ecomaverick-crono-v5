@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Ecomaverick | Resultados Online 5.0</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:16px;
+  background:#171717;
+  color:#ffffff;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  text-align:center;
+  padding:20px 10px;
+  border-bottom:2px solid #ff7900;
+}
+
+h1{
+  color:#ff7900;
+  font-size:30px;
+  margin:0 0 8px;
+  letter-spacing:2px;
+}
+
+h2{
+  color:#ff7900;
+  font-size:22px;
+}
+
+h3{
+  color:#ffffff;
+  font-size:18px;
+}
+
+.info{
+  color:#bbbbbb;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.card{
+  background:#252525;
+  border:1px solid #444;
+  border-radius:12px;
+  padding:16px;
+  margin:16px 0;
+}
+
+button{
+  background:#ff7900;
+  color:#171717;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+  min-height:44px;
+}
+
+button.sec{
+  background:#444;
+  color:#ffffff;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.controles{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 0;
+}
+
+.prova-tab{
+  flex:1 0 120px;
+  border:2px solid var(--cor);
+  color:#ffffff;
+  background:#292929;
+  border-radius:10px;
+  padding:15px 8px;
+  text-align:center;
+  margin:0;
+}
+
+.prova-tab.ativa{
+  background:var(--cor);
+  color:var(--texto);
+}
+
+.prova-tab small{
+  display:block;
+  margin-top:5px;
+}
+
+.banner{
+  background:var(--cor);
+  color:var(--texto);
+  padding:16px;
+  border-radius:10px;
+  margin:12px 0;
+}
+
+.banner h2{
+  color:inherit;
+  margin:0 0 5px;
+}
+
+.banner p{
+  margin:0;
+}
+
+.tabela{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px 8px;
+  border-bottom:1px solid #444;
+  text-align:left;
+}
+
+th{
+  color:#ff7900;
+  font-size:13px;
+}
+
+.tempo{
+  font-weight:bold;
+  color:#ff9b42;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+.posicao{
+  font-weight:bold;
+  min-width:55px;
+}
+
+.podio1{
+  color:#ffd700;
+}
+
+.podio2{
+  color:#c0c0c0;
+}
+
+.podio3{
+  color:#cd7f32;
+}
+
+#status{
+  color:#bbbbbb;
+}
+
+#atualizacao{
+  color:#aaaaaa;
+  font-size:12px;
+}
+
+footer{
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  padding:20px;
+}
+
+.tv body{
+  font-size:23px;
+}
+
+.tv .container{
+  max-width:1600px;
+}
+
+.tv h1{
+  font-size:40px;
+}
+
+.tv h2{
+  font-size:30px;
+}
+
+.tv th,.tv td{
+  padding:16px 10px;
+  font-size:20px;
+}
+
+details{
+  background:#202020;
+  border-radius:8px;
+  padding:12px;
+  margin:12px 0;
+  border:1px solid #444;
+}
+
+summary{
+  font-weight:bold;
+  cursor:pointer;
+  padding:8px;
+}
+
+@media(max-width:600px){
+
+  body{
+    padding:8px;
+  }
+
+  .card{
+    padding:10px;
+  }
+
+  th,td{
+    font-size:12px;
+    padding:10px 5px;
+  }
+
+  h1{
+    font-size:24px;
+  }
+
+  .prova-tab{
+    flex-basis:100px;
+    font-size:12px;
+  }
+
+  button{
+    font-size:12px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+  <h1>ECOMAVERICK</h1>
+
+  <div>CRONOMETRAGEM ESPORTIVA</div>
+
+  <h2>RESULTADOS ONLINE 5.0</h2>
+
+</header>
+
+<div class="card">
+
+  <h2 id="nomeEvento">
+    Carregando evento...
+  </h2>
+
+  <p id="status" aria-live="polite">
+    Consultando resultados...
+  </p>
+
+  <p id="atualizacao"></p>
+
+  <div class="controles">
+
+    <button id="btnAtualizar"
+      onclick="atualizarResultados()">
+
+      ATUALIZAR
+
+    </button>
+
+    <button class="sec"
+      onclick="modoTV()">
+
+      MODO TV
+
+    </button>
+
+    <button class="sec" id="btnCopiar"
+      onclick="copiarLink()">
+
+      COPIAR LINK DA PROVA
+
+    </button>
+
+  </div>
+
+</div>
+
+<div id="abasProvas" class="tabs"></div>
+
+<div id="classificacoes"></div>
+
+<footer>
+
+  ECOMAVERICK — SISTEMA DE CRONOMETRAGEM ESPORTIVA
+
+</footer>
+
+</div>
+
+<script>
+
+/*****************************************************
+ * ECOMAVERICK 5.0
+ * RESULTADOS ONLINE MULTIPROVAS
+ *****************************************************/
+
+const URL_API =
+"https://script.google.com/macros/s/AKfycbwZ8I6lq0s-GN7-stHuXMWZVa7DDqv_7ooSnmI-S5VAQprYaHu9RHgTj-eFMO80922X3w/exec";
+
+const parametros =
+  new URLSearchParams(location.search);
+
+const eventoId =
+  parametros.get("eventoId");
+
+let provaSelecionada =
+  parametros.get("provaId");
+
+let dadosPublicados = null;
+
+let consultando = false;
+
+const FAIXAS = [
+  "F(1)",
+  "F(2)",
+  "F(3)",
+  "F(4)",
+  "F(5)",
+  "F(6)",
+  "F(7)",
+  "Não informada"
+];
+
+function escapar(valor){
+
+  return String(valor ?? "").replace(
+    /[&<>"']/g,
+    c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[c]
+  );
+
+}
+
+/*****************************************************
+ * FORMATAR TEMPO
+ *****************************************************/
+
+function formatarTempo(ms){
+
+  ms = Number(ms);
+
+  if(!Number.isFinite(ms) || ms < 0){
+
+    return "—";
+
+  }
+
+  const total =
+    Math.floor(ms / 1000);
+
+  const horas =
+    Math.floor(total / 3600);
+
+  const minutos =
+    Math.floor((total % 3600) / 60);
+
+  const segundos =
+    total % 60;
+
+  const centesimos =
+    Math.floor((ms % 1000) / 10);
+
+  return String(horas).padStart(2,"0") + ":" +
+         String(minutos).padStart(2,"0") + ":" +
+         String(segundos).padStart(2,"0") + "." +
+         String(centesimos).padStart(2,"0");
+
+}
+
+function distanciaTexto(p){
+
+  if(p.distancia == null){
+
+    return "Distância não informada";
+
+  }
+
+  return Number(p.distancia)
+    .toLocaleString("pt-BR") + " km";
+
+}
+
+function corSegura(c){
+
+  return /^#[0-9a-f]{6}$/i.test(c)
+    ? c
+    : "#a92c31";
+
+}
+
+function corTexto(c){
+
+  const rgb = corSegura(c)
+    .slice(1)
+    .match(/../g)
+    .map(x => parseInt(x,16)/255)
+    .map(v => v <= .04045
+      ? v/12.92
+      : ((v+.055)/1.055)**2.4);
+
+  const luminancia =
+    .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+
+  return luminancia > .179
+    ? "#111111"
+    : "#ffffff";
+
+}
+
+/*****************************************************
+ * ABAS COLORIDAS DAS PROVAS
+ *****************************************************/
+
+function mostrarProvas(){
+
+  if(!dadosPublicados) return;
+
+  const provas = dadosPublicados.provas;
+
+  if(!provas.length){
+
+    document.getElementById("abasProvas")
+      .innerHTML = "";
+
+    return;
+
+  }
+
+  if(
+    !provas.some(
+      p => String(p.id) === String(provaSelecionada)
+    )
+  ){
+
+    provaSelecionada =
+      String(provas[0].id);
+
+  }
+
+  document.getElementById("abasProvas").innerHTML =
+
+    provas.map(p => {
+
+      const ativa =
+        String(p.id) === String(provaSelecionada);
+
+      const total =
+        dadosPublicados.chegadas.filter(
+          a => String(a.provaId) === String(p.id)
+        ).length;
+
+      return `
+
+        <button class="prova-tab ${ativa?"ativa":""}"
+          style="--cor:${corSegura(p.cor)};
+                 --texto:${corTexto(p.cor)}"
+          onclick="selecionarProva(${Number(p.id)})"
+          aria-pressed="${ativa}">
+
+          ${escapar(p.nome)}
+
+          <small>
+
+            ${escapar(distanciaTexto(p))}
+            · ${total} chegadas
+
+          </small>
+
+        </button>
+
+      `;
+
+    }).join("");
+
+}
+
+function selecionarProva(id){
+
+  provaSelecionada = String(id);
+
+  const url = new URL(location.href);
+
+  url.searchParams.set(
+    "provaId",
+    provaSelecionada
+  );
+
+  history.replaceState(null,"",url.href);
+
+  mostrarProvas();
+
+  mostrarClassificacao();
+
+}
+
+/*****************************************************
+ * TABELAS DE RESULTADOS
+ *****************************************************/
+
+function tabela(titulo, atletas){
+
+  if(!atletas.length){
+
+    return "";
+
+  }
+
+  return `
+
+    <div class="card">
+
+      <h2>${escapar(titulo)}</h2>
+
+      <div class="tabela">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>POS.</th>
+              <th>Nº</th>
+              <th>ATLETA</th>
+              <th>FAIXA</th>
+              <th>TEMPO</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+          ${atletas.map((a,i)=>`
+
+            <tr>
+
+              <td class="posicao ${i<3?"podio"+(i+1):""}">
+
+                ${i+1}º
+
+              </td>
+
+              <td>
+
+                ${escapar(
+                  String(a.numero).padStart(3,"0")
+                )}
+
+              </td>
+
+              <td>
+                ${escapar(a.nome)}
+              </td>
+
+              <td>
+                ${escapar(a.faixaEtaria)}
+              </td>
+
+              <td class="tempo">
+
+                ${escapar(
+                  formatarTempo(a.tempo)
+                )}
+
+              </td>
+
+            </tr>
+
+          `).join("")}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>`;
+
+}
+
+/*****************************************************
+ * CLASSIFICAÇÃO INDIVIDUAL POR PROVA
+ *****************************************************/
+
+function mostrarClassificacao(){
+
+  if(!dadosPublicados) return;
+
+  const prova =
+    dadosPublicados.provas.find(
+      p => String(p.id) === String(provaSelecionada)
+    );
+
+  if(!prova){
+
+    document.getElementById("classificacoes")
+      .innerHTML = '<div class="card">Nenhuma prova disponível.</div>';
+
+    return;
+
+  }
+
+  const lista =
+    dadosPublicados.chegadas.filter(
+      a => String(a.provaId) === String(prova.id)
+    ).sort(
+      (a,b) => Number(a.tempo)-Number(b.tempo)
+    );
+
+  const homens = lista.filter(
+    a => a.sexo === "Masculino"
+  );
+
+  const mulheres = lista.filter(
+    a => a.sexo === "Feminino"
+  );
+
+  const outros = lista.filter(
+    a => a.sexo !== "Masculino" &&
+         a.sexo !== "Feminino"
+  );
+
+  let html = `
+
+    <div class="banner"
+      style="--cor:${corSegura(prova.cor)};
+             --texto:${corTexto(prova.cor)}">
+
+      <h2>${escapar(prova.nome)}</h2>
+
+      <p>
+
+        ${escapar(distanciaTexto(prova))}
+        · ${lista.length} chegadas publicadas
+
+      </p>
+
+    </div>
+
+  `;
+
+  if(!lista.length){
+
+    html += `
+
+      <div class="card">
+
+        Nenhuma chegada publicada nesta prova.
+
+      </div>
+
+    `;
+
+  }else{
+
+    html += tabela(
+      "GERAL MASCULINA — TOP 5",
+      homens.slice(0,5)
+    );
+
+    html += tabela(
+      "GERAL FEMININA — TOP 5",
+      mulheres.slice(0,5)
+    );
+
+    /*************************************************
+     * EXCLUIR TOP 5 DA CLASSIFICAÇÃO POR FAIXA
+     *************************************************/
+
+    function montarFaixas(listaSexo, titulo){
+
+      const atletasFaixas =
+        listaSexo.slice(5);
+
+      FAIXAS.forEach(faixa => {
+
+        const grupo =
+          atletasFaixas.filter(a => {
+
+            const f =
+              FAIXAS.includes(a.faixaEtaria)
+              ? a.faixaEtaria
+              : "Não informada";
+
+            return f === faixa;
+
+          });
+
+        if(grupo.length){
+
+          html += tabela(
+            titulo+" — "+faixa,
+            grupo
+          );
+
+        }
+
+      });
+
+    }
+
+    montarFaixas(homens,"MASCULINO");
+
+    montarFaixas(mulheres,"FEMININO");
+
+    if(outros.length){
+
+      html += tabela(
+        "SEXO NÃO INFORMADO",
+        outros
+      );
+
+    }
+
+    html += `
+
+      <details>
+
+        <summary>
+
+          TODOS OS TEMPOS DA PROVA (${lista.length})
+
+        </summary>
+
+        ${tabela(
+          "CLASSIFICAÇÃO POR TEMPO",
+          lista
+        )}
+
+      </details>
+
+    `;
+
+  }
+
+  document.getElementById("classificacoes")
+    .innerHTML = html;
+
+}
+
+/*****************************************************
+ * CONSULTAR API COM JSONP
+ *****************************************************/
+
+function consultarAPI(){
+
+  return new Promise((resolve,reject) => {
+
+    const callback =
+      "ecoV5_" +
+      Date.now() +
+      "_" +
+      Math.random().toString(36).slice(2);
+
+    const script =
+      document.createElement("script");
+
+    let encerrado = false;
+
+    function limpar(){
+
+      clearTimeout(limite);
+
+      delete window[callback];
+
+      script.remove();
+
+    }
+
+    function concluir(erro,resposta){
+
+      if(encerrado) return;
+
+      encerrado = true;
+
+      limpar();
+
+      if(erro){
+
+        reject(erro);
+
+      }else{
+
+        resolve(resposta);
+
+      }
+
+    }
+
+    const limite = setTimeout(() => {
+
+      concluir(
+        new Error("Tempo de consulta excedido.")
+      );
+
+    },25000);
+
+    window[callback] = resposta => {
+
+      concluir(null,resposta);
+
+    };
+
+    script.onerror = () => {
+
+      concluir(
+        new Error("Não foi possível consultar os resultados.")
+      );
+
+    };
+
+    script.src =
+      URL_API +
+      "?eventoId=" +
+      encodeURIComponent(eventoId) +
+      "&callback=" +
+      encodeURIComponent(callback) +
+      "&t=" +
+      Date.now();
+
+    document.body.appendChild(script);
+
+  });
+
+}
+
+/*****************************************************
+ * ATUALIZAR RESULTADOS
+ *****************************************************/
+
+async function atualizarResultados(){
+
+  const status =
+    document.getElementById("status");
+
+  if(!eventoId){
+
+    document.getElementById("nomeEvento")
+      .textContent = "Resultados Ecomaverick 5.0";
+
+    status.textContent =
+      "Abra o link do evento gerado pelo sistema de cronometragem.";
+
+    return;
+
+  }
+
+  if(consultando) return;
+
+  consultando = true;
+
+  document.getElementById("btnAtualizar")
+    .disabled = true;
+
+  try{
+
+    const resposta =
+      await consultarAPI();
+
+    if(!resposta || !resposta.sucesso){
+
+      throw new Error(
+        resposta?.mensagem ||
+        "Erro na consulta."
+      );
+
+    }
+
+    if(!resposta.publicado){
+
+      status.textContent =
+        "Aguardando a primeira publicação do evento.";
+
+      return;
+
+    }
+
+    dadosPublicados = resposta;
+
+    document.getElementById("nomeEvento")
+      .textContent =
+        resposta.evento || "Evento Ecomaverick";
+
+    status.textContent =
+      resposta.provas.length +
+      " prova(s) | " +
+      resposta.chegadas.length +
+      " chegada(s) publicada(s).";
+
+    document.getElementById("atualizacao")
+      .textContent =
+        "Última publicação: " +
+        new Date(resposta.publicadoEm)
+          .toLocaleString("pt-BR");
+
+    mostrarProvas();
+
+    mostrarClassificacao();
+
+  }catch(erro){
+
+    status.textContent =
+      "Falha na atualização. " +
+      erro.message +
+      " Os últimos resultados carregados serão mantidos.";
+
+  }finally{
+
+    consultando = false;
+
+    document.getElementById("btnAtualizar")
+      .disabled = false;
+
+  }
+
+}
+
+/*****************************************************
+ * COMPARTILHAR LINK DA PROVA
+ *****************************************************/
+
+async function copiarLink(){
+
+  if(!eventoId || !provaSelecionada){
+
+    alert("Nenhuma prova disponível para compartilhar.");
+
+    return;
+
+  }
+
+  const url = new URL(location.href);
+
+  url.searchParams.set(
+    "provaId",
+    provaSelecionada
+  );
+
+  try{
+
+    await navigator.clipboard.writeText(url.href);
+
+    alert("Link da prova copiado!");
+
+  }catch(erro){
+
+    prompt("Copie o link da prova:",url.href);
+
+  }
+
+}
+
+/*****************************************************
+ * MODO TV
+ *****************************************************/
+
+async function modoTV(){
+
+  const ativo =
+    document.documentElement.classList.toggle("tv");
+
+  try{
+
+    if(
+      ativo &&
+      document.documentElement.requestFullscreen &&
+      !document.fullscreenElement
+    ){
+
+      await document.documentElement.requestFullscreen();
+
+    }else if(
+      !ativo &&
+      document.fullscreenElement
+    ){
+
+      await document.exitFullscreen();
+
+    }
+
+  }catch(erro){
+
+    console.log(
+      "Modo TV com exibição ampliada."
+    );
+
+  }
+
+}
+
+/*****************************************************
+ * INICIALIZAÇÃO E ATUALIZAÇÃO AUTOMÁTICA
+ *****************************************************/
+
+atualizarResultados();
+
+setInterval(() => {
+
+  if(!document.hidden){
+
+    atualizarResultados();
+
+  }
+
+},30000);
+
+</script>
+
+</body>
+</html>
