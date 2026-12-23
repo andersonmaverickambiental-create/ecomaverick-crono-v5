@@ -1327,10 +1327,32 @@ function resultsPage(){
   <h2>Resultados on-line</h2>
 
   <p class="notice">
-   Publicação desativada nesta etapa de teste.
-   A integração será atualizada após validar a cronometragem
-   local, sem alterar a planilha original.
-  </p>
+   <div class="row">
+
+  <button class="primary"
+    id="btnPublicarV5"
+    onclick="publicarResultadosV5()">
+
+    PUBLICAR RESULTADOS ON-LINE
+
+  </button>
+
+  <button class="secondary"
+    onclick="abrirResultadosV5()">
+
+    ABRIR RESULTADOS ON-LINE
+
+  </button>
+
+</div>
+
+<p class="info"
+  id="statusPublicacaoV5"
+  aria-live="polite">
+
+  Pronto para publicar os resultados do evento atual.
+
+</p>
 
  </section>
 
@@ -2244,7 +2266,459 @@ window.addEventListener("storage",ev=>{
  }
 
 });
+/*****************************************************
+ * ECOMAVERICK 5.0
+ * PUBLICAÇÃO ONLINE MULTIPROVAS
+ *****************************************************/
 
+const URL_API_V5 =
+"https://script.google.com/macros/s/AKfycbwZ8I6lq0s-GN7-stHuXMWZVa7DDqv_7ooSnmI-S5VAQprYaHu9RHgTj-eFMO80922X3w/exec";
+
+const URL_RESULTADOS_V5 =
+"https://andersonmaverickambiental-create.github.io/ecomaverick-crono-v5/resultados.html";
+
+let publicandoV5 = false;
+
+/*****************************************************
+ * GERAR LINK PÚBLICO
+ *****************************************************/
+
+function linkResultadosV5(id){
+
+  return URL_RESULTADOS_V5 +
+    "?eventoId=" +
+    encodeURIComponent(id);
+
+}
+
+function abrirResultadosV5(){
+
+  const e = currentEvent();
+
+  window.open(
+    linkResultadosV5(e.id),
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+}
+
+/*****************************************************
+ * STATUS DA PUBLICAÇÃO
+ *****************************************************/
+
+function statusPublicacaoV5(texto){
+
+  const elemento =
+    document.getElementById("statusPublicacaoV5");
+
+  if(elemento){
+
+    elemento.textContent = texto;
+
+  }
+
+}
+
+function gerarIdPublicacaoV5(){
+
+  if(window.crypto && crypto.randomUUID){
+
+    return crypto.randomUUID();
+
+  }
+
+  return Date.now().toString(36) +
+    "-" +
+    Math.random().toString(36).slice(2) +
+    "-" +
+    Math.random().toString(36).slice(2);
+
+}
+
+/*****************************************************
+ * CONFIRMAR GRAVAÇÃO NO SERVIDOR
+ *****************************************************/
+
+function consultarPublicacaoV5(eventoId,publicacaoId){
+
+  return new Promise((resolve,reject) => {
+
+    const callback =
+      "ecoConfirmacao_" +
+      Date.now() +
+      "_" +
+      Math.random().toString(36).slice(2);
+
+    const script =
+      document.createElement("script");
+
+    let encerrado = false;
+
+    function concluir(erro,resposta){
+
+      if(encerrado) return;
+
+      encerrado = true;
+
+      clearTimeout(limite);
+
+      delete window[callback];
+
+      script.remove();
+
+      if(erro){
+
+        reject(erro);
+
+      }else{
+
+        resolve(resposta);
+
+      }
+
+    }
+
+    const limite = setTimeout(() => {
+
+      concluir(
+        new Error("Tempo de confirmação excedido.")
+      );
+
+    },25000);
+
+    window[callback] = resposta => {
+
+      concluir(null,resposta);
+
+    };
+
+    script.onerror = () => {
+
+      concluir(
+        new Error("Falha na consulta de confirmação.")
+      );
+
+    };
+
+    script.src =
+
+      URL_API_V5 +
+
+      "?eventoId=" +
+
+      encodeURIComponent(eventoId) +
+
+      "&publicacaoId=" +
+
+      encodeURIComponent(publicacaoId) +
+
+      "&callback=" +
+
+      encodeURIComponent(callback) +
+
+      "&t=" +
+
+      Date.now();
+
+    document.body.appendChild(script);
+
+  });
+
+}
+
+/*****************************************************
+ * PUBLICAR RESULTADOS
+ *****************************************************/
+
+async function publicarResultadosV5(){
+
+  if(publicandoV5){
+
+    alert("Já existe uma publicação em andamento.");
+
+    return;
+
+  }
+
+  const e = currentEvent();
+
+  if(!e || !e.id || !e.provas.length){
+
+    alert("Cadastre o evento e as provas primeiro.");
+
+    return;
+
+  }
+
+  const confirmado = confirm(
+
+    "PUBLICAR RESULTADOS ON-LINE?\n\n" +
+
+    "Evento: " + e.nome + "\n" +
+
+    "Provas: " + e.provas.length + "\n" +
+
+    "Chegadas: " + e.chegadas.length + "\n\n" +
+
+    "Os resultados serão disponibilizados ao público."
+
+  );
+
+  if(!confirmado) return;
+
+  const chave = prompt(
+
+    "Digite sua chave de publicação Ecomaverick V5:"
+
+  );
+
+  if(!chave || !chave.trim()) return;
+
+  const publicacaoId =
+    gerarIdPublicacaoV5();
+
+  const envio = {
+
+    chave: chave.trim(),
+
+    publicacaoId: publicacaoId,
+
+    eventoId: String(e.id),
+
+    evento: e.nome,
+
+    provas: ordered(e).map(p => ({
+
+      id: p.id,
+
+      nome: p.nome,
+
+      distancia: p.distancia,
+
+      cor: p.cor
+
+    })),
+
+    chegadas: e.chegadas.map(a => ({
+
+      provaId: a.provaId,
+
+      numero: a.numero,
+
+      nome: a.nome,
+
+      sexo: a.sexo,
+
+      faixaEtaria: a.faixaEtaria,
+
+      tempo: a.tempo,
+
+      horario: a.horario
+
+    }))
+
+  };
+
+  publicandoV5 = true;
+
+  const botao =
+    document.getElementById("btnPublicarV5");
+
+  if(botao){
+
+    botao.disabled = true;
+
+  }
+
+  statusPublicacaoV5(
+    "Enviando resultados ao servidor..."
+  );
+
+  try{
+
+    const controlador = new AbortController();
+
+    const limiteEnvio = setTimeout(() => {
+
+      controlador.abort();
+
+    },45000);
+
+    try{
+
+      await fetch(URL_API_V5,{
+
+        method:"POST",
+
+        mode:"no-cors",
+
+        credentials:"omit",
+
+        headers:{
+
+          "Content-Type":"text/plain;charset=UTF-8"
+
+        },
+
+        body:JSON.stringify(envio),
+
+        signal:controlador.signal
+
+      });
+
+    }catch(erroEnvio){
+
+      // Mesmo que a resposta falhe, a gravação pode
+      // ter ocorrido. Vamos consultar o servidor.
+
+    }finally{
+
+      clearTimeout(limiteEnvio);
+
+    }
+
+    statusPublicacaoV5(
+      "Verificando se os resultados foram gravados..."
+    );
+
+    let validado = false;
+
+    for(let tentativa=1;tentativa<=3;tentativa++){
+
+      try{
+
+        const resposta =
+          await consultarPublicacaoV5(
+
+            envio.eventoId,
+
+            publicacaoId
+
+          );
+
+        if(
+
+          resposta &&
+
+          resposta.sucesso &&
+
+          resposta.publicado &&
+
+          String(resposta.eventoId) === envio.eventoId &&
+
+          String(resposta.publicacaoId) === publicacaoId &&
+
+          Array.isArray(resposta.chegadas) &&
+
+          resposta.chegadas.length === envio.chegadas.length
+
+        ){
+
+          validado = true;
+
+          break;
+
+        }
+
+      }catch(erroConsulta){
+
+        console.warn(
+          "Aguardando confirmação do servidor."
+        );
+
+      }
+
+      if(tentativa < 3){
+
+        await new Promise(resolve =>
+
+          setTimeout(resolve,1800)
+
+        );
+
+      }
+
+    }
+
+    if(validado){
+
+      statusPublicacaoV5(
+
+        "✓ RESULTADOS PUBLICADOS COM SUCESSO! " +
+
+        envio.chegadas.length +
+
+        " chegada(s) confirmada(s)."
+
+      );
+
+      message(
+
+        "Resultados on-line publicados e confirmados."
+
+      );
+
+      alert(
+
+        "PUBLICAÇÃO CONCLUÍDA!\n\n" +
+
+        "Evento: " + envio.evento + "\n" +
+
+        "Provas: " + envio.provas.length + "\n" +
+
+        "Chegadas: " + envio.chegadas.length + "\n\n" +
+
+        "Clique em ABRIR RESULTADOS ON-LINE."
+
+      );
+
+    }else{
+
+      statusPublicacaoV5(
+
+        "Não foi possível confirmar a publicação. " +
+
+        "Confira a chave, a conexão e a planilha."
+
+      );
+
+      message(
+
+        "Publicação não confirmada pelo servidor.",
+
+        true
+
+      );
+
+    }
+
+  }catch(erro){
+
+    statusPublicacaoV5(
+
+      "Erro durante a publicação: " +
+
+      erro.message
+
+    );
+
+  }finally{
+
+    publicandoV5 = false;
+
+    const botaoAtual =
+      document.getElementById("btnPublicarV5");
+
+    if(botaoAtual){
+
+      botaoAtual.disabled = false;
+
+    }
+
+  }
+
+}
 /* INICIALIZAÇÃO DO SISTEMA */
 
 render();
